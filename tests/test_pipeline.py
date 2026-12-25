@@ -30,5 +30,5 @@ def test_answers_from_the_right_section(bot):
 def test_low_confidence_goes_to_a_person(bot, monkeypatch):
     hit = {"id": "x", "policy": "P", "section": "S", "text": "t", "score": 0.01}
     monkeypatch.setattr(bot, "retrieve", lambda question: [hit])
-    monkeypatch.setattr(bot, "llm", lambda prompt: pytest.fail("the model must not be called"))
+    monkeypatch.setattr(type(bot.llm), "__call__", lambda self, prompt: pytest.fail("the model must not be called"))
     assert bot.answer("anything")["escalated"]
